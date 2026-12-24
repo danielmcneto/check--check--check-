@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bhu00o1f6ec5j"]
+
+[ext_resource type="Script" uid="uid://5wxq7xcdee2k" path="res://scripts/main.gd" id="1_vjb58"]
+[ext_resource type="Script" uid="uid://cy5rkoomt443m" path="res://scripts/animated_button.gd" id="1_yqeox"]
+
+[node name="Node" type="Node" unique_id=360144830]
+
+[node name="Root" type="CanvasLayer" parent="." unique_id=299529043]
+
+[node name="Main" type="VBoxContainer" parent="Root" unique_id=1537893545]
+propagate_maximum_size = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 92.0
+offset_top = 96.0
+offset_right = -92.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+alignment = 1
+script = ExtResource("1_vjb58")
+
+[node name="Play" type="Button" parent="Root/Main" unique_id=749663861]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "PLAY"
+script = ExtResource("1_yqeox")
+
+[node name="Settings" type="Button" parent="Root/Main" unique_id=1919212794]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "SETTINGS"
+script = ExtResource("1_yqeox")
+
+[node name="Exit" type="Button" parent="Root/Main" unique_id=131779819]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "EXIT"
+script = ExtResource("1_yqeox")
+
+[connection signal="button_down" from="Root/Main/Play" to="Root/Main" method="_on_play_button_down"]
+[connection signal="button_down" from="Root/Main/Settings" to="Root/Main" method="_on_settings_button_down"]
+[connection signal="button_down" from="Root/Main/Exit" to="Root/Main" method="_on_exit_button_down"]
