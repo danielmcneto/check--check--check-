@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_exit_button_down() -> void:
-	pass
+	get_tree().quit()
 
 func _on_settings_button_down() -> void:
 	pass # Replace with function body.
