@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 			is_moving = false
 
 func _on_attack_timer_timeout() -> void:
-	pick_side()
+	pick_square()
 	await tel.play_square(target_pos, 16, 0.7)
 	if can_attack:
 		var scale_tween := create_tween()
@@ -45,7 +45,7 @@ func _on_attack_timer_timeout() -> void:
 		moves_left -= 1
 		health_bar._change_values(moves_left)
 
-func pick_side() -> void:
+func pick_square() -> void:
 	if not player:
 		return
 	

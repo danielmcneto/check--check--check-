@@ -4,6 +4,8 @@ const TILE_SIZE := 8
 const MOVE_TIME := 0.15
 var is_moving := false
 
+var is_dash_active = false
+
 @export var rayUp : RayCast2D
 @export var rayDown : RayCast2D
 @export var rayLeft : RayCast2D
@@ -17,6 +19,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_moving:
 		return
+	
+	if Input.is_action_just_pressed("dash"):
+		is_dash_active = true
 	
 	var direction := Vector2.ZERO
 
@@ -34,8 +39,9 @@ func _process(delta: float) -> void:
 
 func move(direction : Vector2):
 	is_moving = true
-
 	var target_pos := position + direction * TILE_SIZE
+	if is_dash_active:
+		target_pos = position + direction * TILE_SIZE * 2
 
 	var tween := create_tween()
 	tween.tween_property(self, "position", target_pos, MOVE_TIME)
@@ -46,6 +52,7 @@ func move(direction : Vector2):
 	await tween.finished
 
 	is_moving = false
+	is_dash_active = false
 
 func _physics_process(delta: float) -> void:
 	pass

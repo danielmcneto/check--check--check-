@@ -9,6 +9,7 @@ size = Vector2(16, 16)
 
 [node name="Knight" type="CharacterBody2D" unique_id=793489288 node_paths=PackedStringArray("tel", "attack_timer")]
 script = ExtResource("1_qxgmm")
+total_moves = 15
 tel = NodePath("Telegraph")
 attack_timer = NodePath("Timer")
 
