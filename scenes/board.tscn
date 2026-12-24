@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://53y75fsio15f"]
 
 [ext_resource type="PackedScene" uid="uid://yojh3bkdh8oo" path="res://scenes/player.tscn" id="1_bw3vb"]
-[ext_resource type="PackedScene" uid="uid://c4dx735ksnpp" path="res://scenes/bishop.tscn" id="3_fv4ni"]
 [ext_resource type="Texture2D" uid="uid://7touaiat6xc2" path="res://basetile.jpg" id="3_nglv8"]
+[ext_resource type="PackedScene" uid="uid://c8jb3wgl8mj3g" path="res://scenes/knight.tscn" id="4_fv4ni"]
 [ext_resource type="PackedScene" uid="uid://dplcyeekvwjmh" path="res://scenes/health_bar.tscn" id="5_dxjtj"]
 
 [node name="Board" type="Node2D" unique_id=2042201075]
@@ -20,12 +20,11 @@ texture_repeat = 1
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_nglv8")
 
-[node name="Bishop" parent="." unique_id=381658993 instance=ExtResource("3_fv4ni")]
-position = Vector2(-8, -5)
-max_moves = 20
-
 [node name="HealthBar" parent="." unique_id=1539811021 instance=ExtResource("5_dxjtj")]
 offset_left = -22.0
 offset_top = -38.0
 offset_right = 197.99997
 offset_bottom = -28.0
+
+[node name="Knight" parent="." unique_id=793489288 instance=ExtResource("4_fv4ni")]
+position = Vector2(-8, -21)
