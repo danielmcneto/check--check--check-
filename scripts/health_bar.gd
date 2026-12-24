@@ -1,6 +1,6 @@
 extends ProgressBar
 class_name CustomHealthBar
-#do jwoadj oajdo awd jawod joawdj oa aw
+
 var change_value_tween: Tween
 var opcatity_tween: Tween
 
