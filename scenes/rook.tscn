@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cy4jw7xgkmlod"]
+
+[ext_resource type="Script" uid="uid://1leqs5pklv5k" path="res://scripts/rook.gd" id="1_ih210"]
+[ext_resource type="Texture2D" uid="uid://dubbmwdx3l0dj" path="res://icon.svg" id="2_7yy3k"]
+[ext_resource type="PackedScene" uid="uid://6ttg4lkpcyc8" path="res://scenes/telegraph.tscn" id="3_7yy3k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdqtm"]
+size = Vector2(16, 16)
+
+[node name="Rook" type="CharacterBody2D" unique_id=793489288 node_paths=PackedStringArray("tel", "attack_timer")]
+script = ExtResource("1_ih210")
+total_moves = 10
+tel = NodePath("Telegraph")
+attack_timer = NodePath("Timer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=40121168]
+shape = SubResource("RectangleShape2D_pdqtm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1563126801]
+scale = Vector2(0.10937501, 0.10937503)
+texture = ExtResource("2_7yy3k")
+
+[node name="Timer" type="Timer" parent="." unique_id=707668986]
+autostart = true
+
+[node name="Telegraph" parent="." unique_id=184710367 instance=ExtResource("3_7yy3k")]

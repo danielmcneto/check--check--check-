@@ -1,0 +1,51 @@
+extends CharacterBody2D
+
+const TILE_SIZE := 8
+const MOVE_TIME := 0.15
+var is_moving := false
+
+@export var rayUp : RayCast2D
+@export var rayDown : RayCast2D
+@export var rayLeft : RayCast2D
+@export var rayRight : RayCast2D
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if is_moving:
+		return
+	
+	var direction := Vector2.ZERO
+
+	if Input.is_action_just_pressed("move_up") and not rayUp.is_colliding():
+		direction = Vector2.UP
+	elif Input.is_action_just_pressed("move_down") and not rayDown.is_colliding():
+		direction = Vector2.DOWN
+	elif Input.is_action_just_pressed("move_left") and not rayLeft.is_colliding():
+		direction = Vector2.LEFT
+	elif Input.is_action_just_pressed("move_right") and not rayRight.is_colliding():
+		direction = Vector2.RIGHT
+	
+	if direction != Vector2.ZERO:
+		move(direction)
+
+func move(direction : Vector2):
+	is_moving = true
+
+	var target_pos := position + direction * TILE_SIZE
+
+	var tween := create_tween()
+	tween.tween_property(self, "position", target_pos, MOVE_TIME)
+	var scale_tween := create_tween()
+	scale_tween.tween_property(self, "scale", Vector2(0.8, 1.2), 0.05)
+	scale_tween.tween_property(self, "scale", Vector2(1.2, 0.8), 0.05)
+	scale_tween.tween_property(self, "scale", Vector2(1, 1), 0.05)
+	await tween.finished
+
+	is_moving = false
+
+func _physics_process(delta: float) -> void:
+	pass
