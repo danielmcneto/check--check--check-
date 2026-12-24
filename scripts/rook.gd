@@ -38,7 +38,7 @@ func _on_attack_timer_timeout() -> void:
 		scale_tween.tween_property(self, "scale", Vector2(1, 1), 0.05)
 		is_moving = true
 		moves_left -= 1
-	health_bar._change_values(moves_left)
+		health_bar._change_values(moves_left)
 
 func pick_side() -> void:
 	if not player:
