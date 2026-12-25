@@ -1,27 +1,37 @@
 [gd_scene format=3 uid="uid://c8jb3wgl8mj3g"]
 
 [ext_resource type="Script" uid="uid://d3ynj5cxujmmx" path="res://scripts/knight.gd" id="1_qxgmm"]
-[ext_resource type="Texture2D" uid="uid://dubbmwdx3l0dj" path="res://icon.svg" id="2_0dyjn"]
+[ext_resource type="Texture2D" uid="uid://0qgiwnmnagp2" path="res://sprites/knight.png" id="2_qxgmm"]
 [ext_resource type="PackedScene" uid="uid://6ttg4lkpcyc8" path="res://scenes/telegraph.tscn" id="3_5fsgc"]
+[ext_resource type="AudioStream" uid="uid://sm5gb7sbguld" path="res://sfx/land.wav" id="4_0dyjn"]
+[ext_resource type="AudioStream" uid="uid://cog1dcjekai8b" path="res://sfx/bossmove.wav" id="5_5fsgc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pdqtm"]
 size = Vector2(16, 16)
 
-[node name="Knight" type="CharacterBody2D" unique_id=793489288 node_paths=PackedStringArray("tel", "attack_timer")]
+[node name="Knight" type="CharacterBody2D" unique_id=793489288 node_paths=PackedStringArray("tel", "audio", "sup_audio", "attack_timer")]
 script = ExtResource("1_qxgmm")
 total_moves = 15
 tel = NodePath("Telegraph")
+audio = NodePath("AudioStreamPlayer2D")
+sup_audio = NodePath("AudioStreamPlayer2D2")
 attack_timer = NodePath("Timer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=40121168]
 shape = SubResource("RectangleShape2D_pdqtm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1563126801]
-scale = Vector2(0.10937501, 0.10937503)
-texture = ExtResource("2_0dyjn")
+texture_filter = 1
+texture = ExtResource("2_qxgmm")
 
 [node name="Timer" type="Timer" parent="." unique_id=707668986]
 wait_time = 2.0
 autostart = true
 
 [node name="Telegraph" parent="." unique_id=184710367 instance=ExtResource("3_5fsgc")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=144507257]
+stream = ExtResource("4_0dyjn")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=1838991640]
+stream = ExtResource("5_5fsgc")

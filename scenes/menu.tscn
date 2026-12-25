@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://5wxq7xcdee2k" path="res://scripts/main.gd" id="1_vjb58"]
 [ext_resource type="Script" uid="uid://cy5rkoomt443m" path="res://scripts/animated_button.gd" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://brv55q3wki4ue" path="res://sprites/start.png" id="2_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://cku4ex2g4ybrt" path="res://sprites/quit.png" id="3_con2f"]
+[ext_resource type="Texture2D" uid="uid://ccm8odc1dj02b" path="res://sprites/settings.png" id="3_mhnvy"]
 
 [node name="Node" type="Node" unique_id=360144830]
 
@@ -22,27 +25,24 @@ size_flags_horizontal = 8
 alignment = 1
 script = ExtResource("1_vjb58")
 
-[node name="Play" type="Button" parent="Root/Main" unique_id=749663861]
-custom_minimum_size = Vector2(0, 20)
+[node name="Play" type="TextureButton" parent="Root/Main" unique_id=882481715]
+texture_filter = 1
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "PLAY"
+texture_normal = ExtResource("2_mhnvy")
 script = ExtResource("1_yqeox")
 
-[node name="Settings" type="Button" parent="Root/Main" unique_id=1919212794]
-custom_minimum_size = Vector2(0, 20)
+[node name="Settings" type="TextureButton" parent="Root/Main" unique_id=1003264734]
+texture_filter = 1
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "SETTINGS"
+texture_normal = ExtResource("3_mhnvy")
 script = ExtResource("1_yqeox")
 
-[node name="Exit" type="Button" parent="Root/Main" unique_id=131779819]
-custom_minimum_size = Vector2(0, 20)
+[node name="Quit" type="TextureButton" parent="Root/Main" unique_id=503575457]
+texture_filter = 1
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "EXIT"
+texture_normal = ExtResource("3_con2f")
 script = ExtResource("1_yqeox")
 
 [connection signal="button_down" from="Root/Main/Play" to="Root/Main" method="_on_play_button_down"]
-[connection signal="button_down" from="Root/Main/Settings" to="Root/Main" method="_on_settings_button_down"]
-[connection signal="button_down" from="Root/Main/Exit" to="Root/Main" method="_on_exit_button_down"]
+[connection signal="button_down" from="Root/Main/Settings" to="Root/Main" method="_on_quit_button_down"]
+[connection signal="button_down" from="Root/Main/Quit" to="Root/Main" method="_on_quit_button_down"]

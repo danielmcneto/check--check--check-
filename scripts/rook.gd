@@ -11,6 +11,7 @@ var can_attack: bool = true
 @export var tel: Telegraph
 var moves_left: int
 
+@export var audio : AudioStreamPlayer2D
 @export var attack_timer: Timer
 
 func _ready() -> void:
@@ -20,13 +21,17 @@ func _ready() -> void:
 	moves_left = total_moves
 	attack_timer.timeout.connect(_on_attack_timer_timeout)
 	health_bar._setup(total_moves)
+	health_bar._change_values(moves_left)
 
 func _physics_process(delta: float) -> void:
 	if is_moving:
 		global_position = global_position.move_toward(target_pos, 250.0 * delta)
+		audio.pitch_scale = randf_range(0.8, 1.2)
+		audio.play()
 		if global_position.distance_to(target_pos) < 0.5:
 			global_position = target_pos
 			is_moving = false
+			_on_move_finished()
 
 func _on_attack_timer_timeout() -> void:
 	pick_side()
@@ -37,8 +42,6 @@ func _on_attack_timer_timeout() -> void:
 		scale_tween.tween_property(self, "scale", Vector2(1.2, 0.8), 0.05)
 		scale_tween.tween_property(self, "scale", Vector2(1, 1), 0.05)
 		is_moving = true
-		moves_left -= 1
-		health_bar._change_values(moves_left)
 
 func pick_side() -> void:
 	if not player:
@@ -61,3 +64,11 @@ func pick_side() -> void:
 			target_pos = Vector2(snapped_x, global_position.y)
 		else:
 			target_pos = Vector2(global_position.x, snapped_y)
+
+func _on_move_finished() -> void:
+	ScreenShake.shake(1.5, 16.0)
+	moves_left -= 1
+	health_bar._change_values(moves_left)
+	if moves_left <= 0:
+		attack_timer.stop()
+		queue_free()

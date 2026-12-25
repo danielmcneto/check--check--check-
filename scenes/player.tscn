@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://yojh3bkdh8oo"]
 
 [ext_resource type="Script" uid="uid://cy0sofie6ewbq" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="Texture2D" uid="uid://dgrl3fenad4q3" path="res://king.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://dgrl3fenad4q3" path="res://sprites/king.png" id="2_g2els"]
+[ext_resource type="AudioStream" uid="uid://i8ia3f2on1n0" path="res://sfx/playermove.wav" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vuu"]
 size = Vector2(6, 6)
 
-[node name="Player" type="CharacterBody2D" unique_id=952357731 node_paths=PackedStringArray("rayUp", "rayDown", "rayLeft", "rayRight") groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=952357731 node_paths=PackedStringArray("audio", "rayUp", "rayDown", "rayLeft", "rayRight") groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
+audio = NodePath("AudioStreamPlayer2D")
 rayUp = NodePath("RayUp")
 rayDown = NodePath("RayDown")
 rayLeft = NodePath("RayLeft")
@@ -37,3 +39,6 @@ collide_with_areas = true
 [node name="RayRight" type="RayCast2D" parent="." unique_id=668014539]
 target_position = Vector2(8, 0)
 collide_with_areas = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1686454341]
+stream = ExtResource("3_qhqgy")

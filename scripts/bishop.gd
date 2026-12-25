@@ -14,6 +14,8 @@ var health_bar: CustomHealthBar
 @export var min_cell: Vector2i = Vector2i(0, 0)
 @export var max_cell: Vector2i = Vector2i(3, 3)
 
+@export var audio : AudioStreamPlayer2D
+
 var player: CharacterBody2D
 var board_offset: Vector2
 var current_cell: Vector2i = Vector2i(0, 0) # célula inicial no 4x4
@@ -31,14 +33,17 @@ const DIAGONALS: Array[Vector2i] = [
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	health_bar = get_tree().get_first_node_in_group("health_bar")
-	board_offset = global_position # ou Vector2(-8.0, -21.0)
+	board_offset = Vector2(-8.0, -21.0)
 	target_pos = global_position
 	moves_left = max_moves
 	attack_timer.timeout.connect(_on_attack_timer_timeout)
 	health_bar._setup(max_moves)
+	health_bar._change_values(moves_left)
 
 func _physics_process(delta: float) -> void:
 	if is_moving:
+		audio.pitch_scale = randf_range(0.8, 1.2)
+		audio.play()
 		global_position = global_position.move_toward(target_pos, 260.0 * delta)
 		if global_position.distance_to(target_pos) < 0.5:
 			global_position = target_pos
@@ -86,6 +91,7 @@ func _cell_to_world(cell: Vector2i) -> Vector2:
 	return board_offset + Vector2(cell) * chunk_size
 
 func _on_move_finished() -> void:
+	ScreenShake.shake(1.5, 16.0)
 	moves_left -= 1
 	health_bar._change_values(moves_left)
 	if moves_left <= 0:

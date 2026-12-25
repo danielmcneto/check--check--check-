@@ -6,6 +6,8 @@ var is_moving := false
 
 var is_dash_active = false
 
+@export var audio : AudioStreamPlayer2D
+
 @export var rayUp : RayCast2D
 @export var rayDown : RayCast2D
 @export var rayLeft : RayCast2D
@@ -36,6 +38,8 @@ func _process(delta: float) -> void:
 	
 	if direction != Vector2.ZERO:
 		move(direction)
+		audio.pitch_scale = randf_range(0.8, 1.2)
+		audio.play()
 
 func move(direction : Vector2):
 	is_moving = true

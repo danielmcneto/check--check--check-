@@ -9,13 +9,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
-
-func _on_exit_button_down() -> void:
-	get_tree().quit()
-
 func _on_settings_button_down() -> void:
 	pass # Replace with function body.
 
 func _on_play_button_down() -> void:
 	SceneTrans.change_scene("res://scenes/board.tscn")
+
+
+func _on_quit_button_down() -> void:
+	get_tree().quit()

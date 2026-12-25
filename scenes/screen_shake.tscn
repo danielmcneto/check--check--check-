@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bwc82s7n2beme"]
+
+[ext_resource type="Script" uid="uid://ciq7ln63kxm48" path="res://scripts/screen_shake.gd" id="1_6w6o0"]
+
+[node name="ScreenShake" type="Node" unique_id=1895428802]
+script = ExtResource("1_6w6o0")
