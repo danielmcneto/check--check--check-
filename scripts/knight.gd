@@ -14,7 +14,7 @@ var moves_left: int
 @export var audio: AudioStreamPlayer2D
 @export var sup_audio: AudioStreamPlayer2D
 @export var attack_timer: Timer
-@onready var hitbox: Area2D = $Area2D # ajuste o nome se o nó tiver outro nome
+@onready var hitbox: Area2D = $Area2D
 @export var bullet_scene: PackedScene
 
 func _ready() -> void:
@@ -38,7 +38,6 @@ func _on_attack_timer_timeout() -> void:
 	pick_square()
 	await tel.play_square(target_pos, 16, 0.7)
 	if can_attack:
-		# Toca o som do pulo UMA vez só
 		if sup_audio:
 			sup_audio.pitch_scale = randf_range(0.8, 1.2)
 			sup_audio.play()
@@ -67,7 +66,6 @@ func _on_move_finished() -> void:
 		audio.pitch_scale = randf_range(0.8, 1.2)
 		audio.play()
 
-	# Dá dano APENAS no momento do pouso, mesmo se o player já estava parado na casa
 	for body in hitbox.get_overlapping_bodies():
 		if body.is_in_group("player") and body.has_method("take_damage"):
 			body.take_damage()

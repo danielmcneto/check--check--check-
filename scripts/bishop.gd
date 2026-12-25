@@ -9,8 +9,6 @@ var health_bar: CustomHealthBar
 @export var max_moves: int = 8
 @export var telegraph_time: float = 0.7
 
-# Limites do centro das 4x4 casas do boss (0..3)
-# Como a Torre começa em (-8, -21), ajuste se ela estiver no canto ou no meio!
 @export var min_cell: Vector2i = Vector2i(0, 0)
 @export var max_cell: Vector2i = Vector2i(3, 3)
 
@@ -19,7 +17,7 @@ var health_bar: CustomHealthBar
 
 var player: CharacterBody2D
 var board_offset: Vector2
-var current_cell: Vector2i = Vector2i(0, 0) # célula inicial no 4x4
+var current_cell: Vector2i = Vector2i(0, 0)
 var target_pos: Vector2
 var is_moving: bool = false
 var moves_left: int
@@ -63,7 +61,7 @@ func _pick_diagonal_target() -> bool:
 	var valid_cells: Array[Vector2i] = []
 
 	for dir in DIAGONALS:
-		for step in range(1, 4): # 1, 2 ou 3 casas na diagonal
+		for step in range(1, 4):
 			var candidate := current_cell + dir * step
 			if (
 				candidate.x >= min_cell.x and candidate.x <= max_cell.x
@@ -74,7 +72,6 @@ func _pick_diagonal_target() -> bool:
 	if valid_cells.is_empty():
 		return false
 
-	# Escolhe a casa diagonal mais próxima do player (mantém pressão!)
 	var best_cell := valid_cells[0]
 	var best_dist := INF
 	for cell in valid_cells:
