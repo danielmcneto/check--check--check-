@@ -14,6 +14,7 @@ var health_bar: CustomHealthBar
 @export var min_cell: Vector2i = Vector2i(0, 0)
 @export var max_cell: Vector2i = Vector2i(3, 3)
 
+@export var bullet_scene: PackedScene
 @export var audio : AudioStreamPlayer2D
 
 var player: CharacterBody2D
@@ -93,7 +94,19 @@ func _cell_to_world(cell: Vector2i) -> Vector2:
 func _on_move_finished() -> void:
 	ScreenShake.shake(1.5, 16.0)
 	moves_left -= 1
+	shoot_pattern([45, 135, 225, 315], 20)
 	health_bar._change_values(moves_left)
 	if moves_left <= 0:
 		attack_timer.stop()
 		queue_free()
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player") and is_moving:
+		body.take_damage()
+
+func shoot_pattern(angles_deg: Array[float], bullet_speed: float = 110.0) -> void:
+	for deg in angles_deg:
+		var bullet = bullet_scene.instantiate() as Bullet
+		get_tree().current_scene.add_child(bullet)
+		var dir := Vector2.RIGHT.rotated(deg_to_rad(deg))
+		bullet.setup(global_position, dir, bullet_speed)

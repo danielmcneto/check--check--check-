@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://1leqs5pklv5k" path="res://scripts/rook.gd" id="1_ih210"]
 [ext_resource type="Texture2D" uid="uid://bp415bdqdbhf7" path="res://sprites/rook.png" id="2_7yy3k"]
+[ext_resource type="PackedScene" uid="uid://dk6h6ykhosbe0" path="res://scenes/bullet.tscn" id="2_18s0u"]
 [ext_resource type="PackedScene" uid="uid://6ttg4lkpcyc8" path="res://scenes/telegraph.tscn" id="3_7yy3k"]
 [ext_resource type="AudioStream" uid="uid://cog1dcjekai8b" path="res://sfx/bossmove.wav" id="4_pdqtm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pdqtm"]
 size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18s0u"]
+size = Vector2(8, 8)
 
 [node name="Rook" type="CharacterBody2D" unique_id=793489288 node_paths=PackedStringArray("tel", "audio", "attack_timer")]
 script = ExtResource("1_ih210")
@@ -14,6 +18,7 @@ total_moves = 10
 tel = NodePath("Telegraph")
 audio = NodePath("AudioStreamPlayer2D")
 attack_timer = NodePath("Timer")
+bullet_scene = ExtResource("2_18s0u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=40121168]
 shape = SubResource("RectangleShape2D_pdqtm")
@@ -29,3 +34,11 @@ autostart = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=858512654]
 stream = ExtResource("4_pdqtm")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1538693949]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1680444910]
+shape = SubResource("RectangleShape2D_18s0u")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

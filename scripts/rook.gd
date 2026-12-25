@@ -14,6 +14,8 @@ var moves_left: int
 @export var audio : AudioStreamPlayer2D
 @export var attack_timer: Timer
 
+@export var bullet_scene: PackedScene
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	health_bar = get_tree().get_first_node_in_group("health_bar")
@@ -67,8 +69,20 @@ func pick_side() -> void:
 
 func _on_move_finished() -> void:
 	ScreenShake.shake(1.5, 16.0)
+	shoot_pattern([0.0, 90.0, 180.0, -90.0], 40)
 	moves_left -= 1
 	health_bar._change_values(moves_left)
 	if moves_left <= 0:
 		attack_timer.stop()
 		queue_free()
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player") and is_moving:
+		body.take_damage()
+
+func shoot_pattern(angles_deg: Array[float], bullet_speed: float = 110.0) -> void:
+	for deg in angles_deg:
+		var bullet = bullet_scene.instantiate() as Bullet
+		get_tree().current_scene.add_child(bullet)
+		var dir := Vector2.RIGHT.rotated(deg_to_rad(deg))
+		bullet.setup(global_position, dir, bullet_speed)

@@ -7,20 +7,22 @@
 [ext_resource type="PackedScene" uid="uid://cy4jw7xgkmlod" path="res://scenes/rook.tscn" id="4_fv4ni"]
 [ext_resource type="PackedScene" uid="uid://c8jb3wgl8mj3g" path="res://scenes/knight.tscn" id="4_wmvsh"]
 [ext_resource type="PackedScene" uid="uid://dplcyeekvwjmh" path="res://scenes/health_bar.tscn" id="5_dxjtj"]
+[ext_resource type="Texture2D" uid="uid://wfcvlniy48oe" path="res://sprites/won.png" id="8_wmvsh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fv4ni"]
 size = Vector2(20, 64)
 
-[node name="Board" type="Node2D" unique_id=2042201075]
+[node name="Board" type="Node2D" unique_id=2042201075 node_paths=PackedStringArray("winScreen")]
 script = ExtResource("1_dxjtj")
 bosses = Array[PackedScene]([ExtResource("4_fv4ni"), ExtResource("3_c3r7o"), ExtResource("4_wmvsh")])
 spawn_positions = Array[Vector2]([Vector2(-24, 27), Vector2(-24, -21), Vector2(24, -21), Vector2(24, 27)])
+winScreen = NodePath("CanvasLayer/WinScreen")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2104011400]
 zoom = Vector2(2, 2)
 
 [node name="player" parent="." unique_id=952357731 instance=ExtResource("1_bw3vb")]
-position = Vector2(20, 23)
+position = Vector2(-4, -1)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1230337236]
 z_index = -10
@@ -54,3 +56,21 @@ shape = SubResource("RectangleShape2D_fv4ni")
 position = Vector2(0, 45)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_fv4ni")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1569003268]
+
+[node name="WinScreen" type="ColorRect" parent="CanvasLayer" unique_id=230399984]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/WinScreen" unique_id=573253986]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_wmvsh")

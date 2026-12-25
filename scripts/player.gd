@@ -13,13 +13,23 @@ var is_dash_active = false
 @export var rayLeft : RayCast2D
 @export var rayRight : RayCast2D
 
+@export var resetScreen : ColorRect
+
+var health = 1
+
+var can_move = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	resetScreen.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if is_moving:
+	if health <= 0:
+		if Input.is_action_just_pressed("reset"):
+			SceneTrans.change_scene("res://scenes/board.tscn")
+
+	if is_moving or not can_move:
 		return
 	
 	if Input.is_action_just_pressed("dash"):
@@ -58,5 +68,8 @@ func move(direction : Vector2):
 	is_moving = false
 	is_dash_active = false
 
-func _physics_process(delta: float) -> void:
-	pass
+func take_damage():
+	health -= 1
+	if health <= 0:
+		can_move = false
+	resetScreen.visible = true

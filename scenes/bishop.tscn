@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4dx735ksnpp"]
 
 [ext_resource type="Script" uid="uid://br5omwsf8o0tl" path="res://scripts/bishop.gd" id="1_x4yfa"]
+[ext_resource type="PackedScene" uid="uid://dk6h6ykhosbe0" path="res://scenes/bullet.tscn" id="2_c7051"]
 [ext_resource type="Texture2D" uid="uid://c55b4jkbikqfg" path="res://sprites/bishop.png" id="2_x4yfa"]
 [ext_resource type="PackedScene" uid="uid://6ttg4lkpcyc8" path="res://scenes/telegraph.tscn" id="3_c7051"]
 [ext_resource type="AudioStream" uid="uid://cog1dcjekai8b" path="res://sfx/bossmove.wav" id="4_ev788"]
@@ -8,10 +9,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pdqtm"]
 size = Vector2(16, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ev788"]
+size = Vector2(8, 8)
+
 [node name="Bishop" type="CharacterBody2D" unique_id=793489288 node_paths=PackedStringArray("telegraph", "attack_timer", "audio")]
 script = ExtResource("1_x4yfa")
 telegraph = NodePath("Telegraph")
 attack_timer = NodePath("Timer")
+bullet_scene = ExtResource("2_c7051")
 audio = NodePath("AudioStreamPlayer2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=40121168]
@@ -28,3 +33,11 @@ autostart = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=43587131]
 stream = ExtResource("4_ev788")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1305313752]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1462421276]
+shape = SubResource("RectangleShape2D_ev788")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
