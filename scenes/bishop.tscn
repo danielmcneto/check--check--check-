@@ -27,6 +27,7 @@ texture_filter = 1
 texture = ExtResource("2_x4yfa")
 
 [node name="Timer" type="Timer" parent="." unique_id=707668986]
+wait_time = 1.5
 autostart = true
 
 [node name="Telegraph" parent="." unique_id=184710367 instance=ExtResource("3_c7051")]

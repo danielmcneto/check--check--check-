@@ -94,7 +94,7 @@ func _cell_to_world(cell: Vector2i) -> Vector2:
 func _on_move_finished() -> void:
 	ScreenShake.shake(1.5, 16.0)
 	moves_left -= 1
-	shoot_pattern([45, 135, 225, 315], 20)
+	shoot_pattern([45, 135, 225, 315], 30)
 	health_bar._change_values(moves_left)
 	if moves_left <= 0:
 		attack_timer.stop()
